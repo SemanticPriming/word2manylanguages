@@ -683,6 +683,7 @@ Luniewska2016.csv,slovak,,aoa,aoa_mean,,aoa_mean_slovak
 Luniewska2016.csv,spanish,,aoa,aoa_mean,,aoa_mean_spanish
 Luniewska2016.csv,swedish,,aoa,aoa_mean,,aoa_mean_swedish
 Luniewska2016.csv,turkish,,aoa,aoa_mean,,aoa_mean_turkish
+Luniewska2019_ar.csv,arabic,english,aoa,aoa_mean,,aoa_mean
 Luniewska2019_cs.csv,czech,english,aoa,aoa_mean,,aoa_mean
 Luniewska2019_en.csv,english,english,aoa,aoa_mean,,aoa_mean
 Luniewska2019_fa.csv,farsi,english,aoa,aoa_mean,,aoa_mean
