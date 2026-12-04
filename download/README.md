@@ -136,6 +136,12 @@ gh release download v0.0.1 --repo SemanticPriming/semanticprimeR --dir eval_inpu
 
 `--skip-existing` avoids re-downloading files you already have.
 
+**Then replace `Alyahya2015.csv`.** The `v0.0.1` copy has scrambled Arabic words, so nothing matches the model vocabulary. Run this after any download from `v0.0.1` to restore the good file from `data-v1.3`:
+
+```bash
+gh release download data-v1.3 --repo SemanticPriming/semanticprimeR --dir eval_inputs/norms/ --pattern 'Alyahya2015.csv' --clobber
+```
+
 ## 5. Replication norms (`eval_inputs/replication/`)
 
 The lexical norm datasets van Paridon & Thompson (2021) used to evaluate subs2vec — used by `evaluation.py`'s `load_replication_norms`/`predict_norms` (Research Question 1, the direct replication of their evaluation). `eval_inputs/replication/` ships with only a synthetic `af-fake-2025.tsv` for exercising this code path — the real files live in the [`jvparidon/subs2vec`](https://github.com/jvparidon/subs2vec) repo, under `subs2vec/datasets/norms/`, one file per `{language}-{author}-{year}.tsv` (e.g. `en-kuperman-2012.tsv`) — the same naming convention the synthetic example follows.

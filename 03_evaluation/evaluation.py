@@ -290,6 +290,10 @@ word_column_overrides = {
     # identically but are different codepoints, so this used to produce
     # zero overlap; load_extended_norms's NFKC normalization now converts
     # them back to standard-form Arabic before matching.
+    # Alyahya2015's *_synonym measures rate the word in word_arabic_synonym,
+    # not word_arabic -- keep them from being joined to the primary words.
+    # (Only 15 synonyms, too few to evaluate as a separate list.)
+    ('ar', 'Alyahya2015.csv'): [('word_arabic', None, '_mean')],
     ('ar', 'Rami2022.csv'): [('word_arabic_moroccan', None, None)],
     ('ar', 'Boukadi2016.csv'): [
         ('word_arabic_intended', 'intended', None),
