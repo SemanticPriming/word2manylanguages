@@ -20,8 +20,8 @@ variables:
   - frequency_lorge
   - association_women_mean
   - association_men_mean
-  - pleasant_women_mean
-  - pleasant_men_mean
+  - valence_mean_women
+  - valence_mean_men
   flags:
     assoc: yes
     emotion: yes

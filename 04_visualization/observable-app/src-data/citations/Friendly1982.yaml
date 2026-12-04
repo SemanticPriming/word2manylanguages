@@ -18,7 +18,7 @@ variables:
   - word_english
   raw_columns:
   - word_english
-  - imagne_mean
+  - imagine_mean
   - imagine_sd
   - concrete_mean
   - concrete_sd

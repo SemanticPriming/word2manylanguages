@@ -28,14 +28,14 @@ variables:
   - adjective
   - valence_mean_noun
   - arousal_mean_noun
-  - imagery_mean_noun
+  - imagine_mean_noun
   - concrete_mean_noun
   - meaningfulness_mean_noun
   - familiar_mean_noun
   - emotionality_mean_noun
   - valence_mean_adj
   - arousal_mean_adj
-  - imagery_mean_adj
+  - imagine_mean_adj
   - concrete_mean_adj
   - meaningfulness_mean_adj
   - familiar_mean_adj

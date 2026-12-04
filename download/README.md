@@ -119,28 +119,24 @@ This publishes every `*.tsv.zip` currently in `eval_inputs/counts/` as one Zenod
 
 ## 4. Extended norms (`eval_inputs/norms/`)
 
-Psycholinguistic norm datasets from Buchanan, Valentine, & Maxwell's (2019) [**Linguistic Annotated Bibliography (LAB)**](https://doi.org/10.3758/s13428-018-1130-8) — used by `evaluation.py`'s `load_extended_norms`/`predict_norms` (Research Question 3, extended norm prediction beyond the original subs2vec replication set). `eval_inputs/norms/` ships with only `Luniewska2016.csv` for exercising this code path (the one LAB dataset with an Afrikaans column) — the rest of the per-dataset files (`Riegel2015.csv`, `Torrance2018.csv`, `Alario1999.csv`, etc., ~300 files, one per cited study) are published as release assets on the [`SemanticPriming/semanticprimeR`](https://github.com/SemanticPriming/semanticprimeR) repo, release [`v0.0.1` ("LAB-data")](https://github.com/SemanticPriming/semanticprimeR/releases/tag/v0.0.1).
+Psycholinguistic norm datasets from Buchanan, Valentine, & Maxwell's (2019) [**Linguistic Annotated Bibliography (LAB)**](https://doi.org/10.3758/s13428-018-1130-8) — used by `evaluation.py`'s `load_extended_norms`/`predict_norms` (Research Question 3, extended norm prediction beyond the original subs2vec replication set). `eval_inputs/norms/` ships with only `Luniewska2016.csv` for exercising this code path (the one LAB dataset with an Afrikaans column) — the rest of the per-dataset files (`Riegel2015.csv`, `Torrance2018.csv`, `Alario1999.csv`, etc., ~300 files, one per cited study) are published as release assets on the [`SemanticPriming/semanticprimeR`](https://github.com/SemanticPriming/semanticprimeR) repo, release [`data-v1.3`](https://github.com/SemanticPriming/semanticprimeR/releases/tag/data-v1.3).
 
 `eval_inputs/datasets_norms.csv` is the full catalog `load_extended_norms` reads: one row per `(dataset, language, variable)`, already filtered to the mean-valued columns for the constructs the pipeline predicts (valence, arousal, dominance, concreteness, familiarity, imageability, aoa, emotion, sensory) and mapped to those normalized names — see [`eval_inputs/build_datasets_norms.py`](../eval_inputs/build_datasets_norms.py) for how it's generated and re-run it after adding new dataset files. Download with the [GitHub CLI](https://cli.github.com/):
 
 ```bash
 # every dataset (~300 files, all languages)
-gh release download v0.0.1 --repo SemanticPriming/semanticprimeR --dir eval_inputs/norms/
+gh release download data-v1.3 --repo SemanticPriming/semanticprimeR --dir eval_inputs/norms/
 
 # just the files needed for one language -- look them up in datasets_norms.csv first
 awk -F, -v lang=german '$2==lang || index($2,"|"lang) || index($2,lang"|") {print $1}' \
   eval_inputs/datasets_norms.csv | sort -u
-gh release download v0.0.1 --repo SemanticPriming/semanticprimeR --dir eval_inputs/norms/ \
+gh release download data-v1.3 --repo SemanticPriming/semanticprimeR --dir eval_inputs/norms/ \
   --pattern 'Riegel2015.csv' --pattern 'Russell1970.csv' --pattern 'Schauenburg2015.csv'
 ```
 
 `--skip-existing` avoids re-downloading files you already have.
 
-**Then replace `Alyahya2015.csv`.** The `v0.0.1` copy has scrambled Arabic words, so nothing matches the model vocabulary. Run this after any download from `v0.0.1` to restore the good file from `data-v1.3`:
-
-```bash
-gh release download data-v1.3 --repo SemanticPriming/semanticprimeR --dir eval_inputs/norms/ --pattern 'Alyahya2015.csv' --clobber
-```
+**Known problem: `Dimitripoulou2009.csv`.** The Greek words (`word_greek`) are garbled in this release (e.g. `αθνξληεόλ` instead of `ακορντεόν`), so they won't match the model vocabulary. Don't evaluate Greek with the downloaded copy, and don't let a download overwrite a corrected one: check the first row after downloading.
 
 ## 5. Replication norms (`eval_inputs/replication/`)
 

@@ -17,9 +17,9 @@ variables:
   - word_english
   raw_columns:
   - word_english
-  - pleasant_mean_male
-  - pleasant_mean_female
-  - pleasant_mean
+  - valence_mean_male
+  - valence_mean_female
+  - valence_mean
   - imagine_mean_male
   - imagine_mean_female
   - imagine_mean

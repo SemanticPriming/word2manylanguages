@@ -30,8 +30,8 @@ variables:
   - familiar_sd
   - no_attr
   - no_asd
-  - pleasant_mean
-  - pleasant_sd
+  - valence_mean
+  - valence_sd
   flags:
     category: yes
     concrete: yes

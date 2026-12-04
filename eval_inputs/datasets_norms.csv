@@ -59,9 +59,9 @@ Barca2002.csv,italian,english,aoa,aoa_mean,,aoa_mean
 Barca2002.csv,italian,english,familiarity,familiar_mean,,familiar_mean
 Barca2002.csv,italian,english,imageability,imagine_mean,,imagine_mean
 Barca2002.csv,italian,english,concreteness,concrete_mean,,concrete_mean
-Bellezza1986.csv,english,,valence,pleasant_mean,male,pleasant_mean_male
-Bellezza1986.csv,english,,valence,pleasant_mean,female,pleasant_mean_female
-Bellezza1986.csv,english,,valence,pleasant_mean,,pleasant_mean
+Bellezza1986.csv,english,,valence,valence_mean,male,valence_mean_male
+Bellezza1986.csv,english,,valence,valence_mean,female,valence_mean_female
+Bellezza1986.csv,english,,valence,valence_mean,,valence_mean
 Bellezza1986.csv,english,,imageability,imagine_mean,male,imagine_mean_male
 Bellezza1986.csv,english,,imageability,imagine_mean,female,imagine_mean_female
 Bellezza1986.csv,english,,imageability,imagine_mean,,imagine_mean
@@ -175,7 +175,7 @@ Brodeur2012.csv,french,,familiarity,familiar_mean,,familiar_mean
 Brodeur2012.csv,french,,sensory,manipulability_mean,,manipulability_mean
 Brodeur2014.csv,english,,familiarity,familiar_mean,,familiar_mean
 Brodeur2014.csv,english,,sensory,manipulability_mean,,manipulability_mean
-Brown1969.csv,english,,valence,pleasant_mean,,pleasant_mean
+Brown1969.csv,english,,valence,valence_mean,,valence_mean
 Brown1969.csv,english,,emotion,emotionality_mean,,emotionality_mean
 Brown1969.csv,english,,concreteness,concrete_mean,,concrete_mean
 Brysbaert2014.csv,english,,concreteness,concrete_mean,,concrete_mean
@@ -391,7 +391,7 @@ Ferre2017.csv,spanish,english,emotion,fear_mean,,fear_mean
 Ferre2017.csv,spanish,english,emotion,disgust_mean,,disgust_mean
 Ferstl2011.csv,english,,valence,valence_mean,,valence_mean
 Fiez1997.csv,english,,familiarity,familiar_mean,,familiar_mean
-Friendly1982.csv,english,,imageability,imagne_mean,,imagne_mean
+Friendly1982.csv,english,,imageability,imagine_mean,,imagine_mean
 Friendly1982.csv,english,,concreteness,concrete_mean,,concrete_mean
 Garnham2020.csv,english,,valence,valence_mean,subtlex,valence_mean_subtlex
 Ghasisin2015.csv,persian,english,familiarity,familiar_mean,middle_age,familiar_mean_middle_age
@@ -476,13 +476,13 @@ Gruhn2008b.csv,,,arousal,arousal_mean,old,arousal_mean_old
 Gruhn2008b.csv,,,arousal,arousal_mean,,arousal_mean
 Gruhn2016.csv,english,,valence,valence_mean,noun,valence_mean_noun
 Gruhn2016.csv,english,,arousal,arousal_mean,noun,arousal_mean_noun
-Gruhn2016.csv,english,,imageability,imagery_mean,noun,imagery_mean_noun
+Gruhn2016.csv,english,,imageability,imagine_mean,noun,imagine_mean_noun
 Gruhn2016.csv,english,,concreteness,concrete_mean,noun,concrete_mean_noun
 Gruhn2016.csv,english,,familiarity,familiar_mean,noun,familiar_mean_noun
 Gruhn2016.csv,english,,emotion,emotionality_mean,noun,emotionality_mean_noun
 Gruhn2016.csv,english,,valence,valence_mean,adj,valence_mean_adj
 Gruhn2016.csv,english,,arousal,arousal_mean,adj,arousal_mean_adj
-Gruhn2016.csv,english,,imageability,imagery_mean,adj,imagery_mean_adj
+Gruhn2016.csv,english,,imageability,imagine_mean,adj,imagine_mean_adj
 Gruhn2016.csv,english,,concreteness,concrete_mean,adj,concrete_mean_adj
 Gruhn2016.csv,english,,familiarity,familiar_mean,adj,familiar_mean_adj
 Gruhn2016.csv,english,,emotion,emotionality_mean,adj,emotionality_mean_adj
@@ -1055,8 +1055,8 @@ Siew2025.csv,english,,concreteness,concrete_mean,,concrete_mean
 Siew2025.csv,english,,valence,valence_mean,latent,valence_mean_latent
 Siew2025.csv,english,,arousal,arousal_mean,latent,arousal_mean_latent
 Siew2025.csv,english,,concreteness,concrete_mean,latent,concrete_mean_latent
-Silverstein1968.csv,english,,valence,pleasant_women_mean,,pleasant_women_mean
-Silverstein1968.csv,english,,valence,pleasant_men_mean,,pleasant_men_mean
+Silverstein1968.csv,english,,valence,valence_mean,women,valence_mean_women
+Silverstein1968.csv,english,,valence,valence_mean,men,valence_mean_men
 Smolka2018.csv,german,,aoa,aoa_mean,prime,aoa_mean_prime
 Smolka2018.csv,german,,aoa,aoa_mean,target,aoa_mean_target
 Snodgrass1980.csv,english,,familiarity,familiar_mean,,familiar_mean
@@ -1139,7 +1139,7 @@ Tabossi2011.csv,italian,,aoa,aoa_mean,,aoa_mean
 Toglia1978.csv,english,,imageability,imagine_mean,,imagine_mean
 Toglia1978.csv,english,,concreteness,concrete_mean,,concrete_mean
 Toglia1978.csv,english,,familiarity,familiar_mean,,familiar_mean
-Toglia1978.csv,english,,valence,pleasant_mean,,pleasant_mean
+Toglia1978.csv,english,,valence,valence_mean,,valence_mean
 Torrance2018_bg.csv,bulgarian,,familiarity,familiar_mean,,familiar_mean
 Torrance2018_de.csv,german,,familiarity,familiar_mean,,familiar_mean
 Torrance2018_el.csv,greek,,familiarity,familiar_mean,,familiar_mean

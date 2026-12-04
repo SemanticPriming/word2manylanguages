@@ -18,7 +18,7 @@ variables:
   raw_columns:
   - word_english
   - goodness_mean
-  - pleasant_mean
+  - valence_mean
   - emotionality_mean
   - concrete_mean
   - associative_difficulty_mean
