@@ -21,6 +21,7 @@ variables:
   - word_turkish
   - translate_word_english
   - word_turkish_modal
+  - name_agreement_h
   - name_agreement_proportion
   - image_agreement_mean
   - image_agreement_sd
@@ -33,7 +34,6 @@ variables:
   - syllables
   - length
   - frequency
-  - frequency_1
   flags:
     aoa: yes
     familiar: yes

@@ -11,15 +11,14 @@ citation:
   doi: 10.3758/brm.40.4.1055
   source: crossref
 dataset:
-  language_from_columns: french, english
+  language_from_columns: french
   n_rows_csv: 145
 variables:
   word_columns:
   - word_french
-  - word_english
   raw_columns:
   - word_french
-  - word_english
+  - translate_word_english
   - aoa_mean
   - aoa_mean_chalard2003
   - aoa_mean_pind2000

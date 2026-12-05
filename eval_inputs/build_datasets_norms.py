@@ -236,7 +236,32 @@ def split_stat(tokens):
 
 
 rows = []
-files = sorted(f for f in os.listdir(D) if f.endswith('.csv'))
+# Datasets left out of the catalog (and so out of evaluation) until their
+# source data is fixed.
+EXCLUDE_DATASETS = {
+    # AoA and item z-score columns don't line up with the words/meanings in
+    # the published supplement (MOESM1), which contradicts the authors' own
+    # second supplement (Khanna2011_2).
+    'Khanna2011_1.csv',
+}
+# (dataset, language) pairs left out although the file stays in the catalog for
+# its other languages.
+EXCLUDE_DATASET_LANGUAGES = {
+    # only romanized Hebrew (word_hebrew_romanized), which can't match the
+    # Hebrew-script model vocabulary.
+    ('Luniewska2016.csv', 'hebrew'),
+}
+# Datasets whose word_<language> columns include translations that were never
+# rated. Only the language listed here was rated; the other word columns are
+# recorded as translations.
+RATED_LANGUAGES = {
+    'Cannard2008.csv': 'french',
+    'Citron2016.csv': 'german',
+    'Clarke2024.csv': 'thai',
+    'Cuetos1999.csv': 'spanish',
+    'Schmidtke2014.csv': 'german',
+}
+files = sorted(f for f in os.listdir(D) if f.endswith('.csv') and f not in EXCLUDE_DATASETS)
 for fname in files:
     path = os.path.join(D, fname)
     with open(path, encoding='utf-8', errors='replace') as fh:
@@ -248,6 +273,8 @@ for fname in files:
     measurement_cols = []
     for col in cols:
         low = col.lower()
+        if low.startswith('comparison_'):
+            continue  # values copied from other-language studies, not rated here
         lang = find_word_column(low)
         if lang:
             if lang not in file_languages:
@@ -269,6 +296,12 @@ for fname in files:
             measurement_cols.append(col)
         else:
             measurement_cols.append(col)
+
+    rated = RATED_LANGUAGES.get(fname)
+    if rated:
+        gloss_languages += [l for l in file_languages
+                            if l != rated and l not in gloss_languages]
+        file_languages = [rated]
 
     default_lang = file_languages[0] if len(file_languages) == 1 else (
         '|'.join(file_languages) if file_languages else ''
@@ -323,6 +356,8 @@ for fname in files:
             'variable_stat_group': variable_stat_group,
             'variable_original': col,
         })
+
+rows = [r for r in rows if (r['dataset'], r['language']) not in EXCLUDE_DATASET_LANGUAGES]
 
 with open(OUT, 'w', newline='', encoding='utf-8') as f:
     writer = csv.DictWriter(f, fieldnames=[

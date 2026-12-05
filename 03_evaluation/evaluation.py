@@ -251,19 +251,10 @@ lang_aliases = {
     'chinese': {'chinese', 'chinese_simplified', 'chinese_traditional'},
 }
 
-# A handful of LAB source files predate UTF-8 becoming universal and were
-# saved in an OS-specific 8-bit encoding; everything else is plain UTF-8,
-# optionally with a BOM (utf-8-sig strips that transparently, and reads
-# identically to plain utf-8 when there's no BOM). Verified by decoding each
-# file with a few candidate encodings and checking the result against known
-# words in that language -- see conversation history / git blame for how
-# these were identified, in case more turn up as new datasets are added.
-norms_encoding_overrides = {
-    'Eilola2010.csv': 'mac_roman',
-    'Stadthagen-Gonzalez2017.csv': 'latin-1',
-    'Stadthagen-Gonzalez2017a.csv': 'latin-1',
-    'Kremer2011_de.csv': 'latin-1',
-}
+# Norms files are UTF-8, optionally with a BOM (utf-8-sig strips that
+# transparently, and reads identically to plain utf-8 when there's no BOM).
+# Add a file here only if it is saved in some other encoding.
+norms_encoding_overrides = {}
 
 # A few (lang, dataset) pairs have word column(s) that don't match any of
 # load_extended_norms()'s generic 'word'/'word_{language}'[_simple/_uk]
@@ -348,12 +339,13 @@ word_column_overrides = {
     # translate_word_* columns.
     ('en', 'Bonin2015.csv'): [('word_english_acronym', None, None)],
     ('en', 'Izura2012.csv'): [('word_english_acronym', None, None)],
-    # word_hebrew_modal_l1 / word_english_modal_l2 are disjoint word lists
-    # (L1 Hebrew naming responses vs. L2 English naming responses) whose
-    # catalog columns are already suffixed to match exactly one each, so no
-    # col_suffix filtering is needed.
-    ('he', 'Hirosh2025.csv'): [('word_hebrew_modal_l1', None, None)],
-    ('en', 'Hirosh2025.csv'): [('word_english_modal_l2', None, None)],
+    # word_hebrew_modal_l1 / word_modal_l2 are two Hebrew word lists: naming
+    # responses from L1 Hebrew speakers and from native Arabic speakers using
+    # Hebrew as their L2. Each catalog column is suffixed to match one of them.
+    ('he', 'Hirosh2025.csv'): [
+        ('word_hebrew_modal_l1', 'l1', '_l1'),
+        ('word_modal_l2', 'l2', '_l2'),
+    ],
     # word_english_us / word_english_gb are two spellings of the same
     # picture-naming items (e.g. 'airplane'/'aeroplane') sharing one
     # unsuffixed set of measure columns -- same shared-columns pattern as
@@ -382,17 +374,43 @@ word_column_overrides = {
     # corpus vocabulary's script); word_japanese_romanized is a romanized
     # transliteration of the same word, not a separate word list.
     ('ja', 'Nishimoto2012.csv'): [('word_japanese_katana', None, None)],
-    # word_thai_intended / word_thai_modal is the same intended/modal-
-    # response split as Boukadi2016's Arabic columns above.
-    ('th', 'Clarke2018.csv'): [
-        ('word_thai_intended', 'intended', None),
-        ('word_thai_modal', 'modal', None),
-    ],
+    # Clarke2018 has the same intended/modal split as Boukadi2016's Arabic
+    # columns above, but word_thai_intended is left out deliberately: it has
+    # only 55 distinct words and few of them match, so its scores aren't
+    # informative.
+    ('th', 'Clarke2018.csv'): [('word_thai_modal', 'modal', None)],
     # word_polish_cue is the picture/task prompt; the measures (aoa_mean
     # etc.) vary across a cue's multiple word_polish_response rows, so
     # they're rated on the response actually produced, not the cue.
     ('pl', 'Wolna2023.csv'): [('word_polish_response', None, None)],
 }
+
+# (lang, dataset) pairs whose words carry Arabic vowel marks and/or a '*' flag.
+# For these only, the marks are stripped from both the norm words and the model
+# vocabulary before matching; the source files are left as published. Removed
+# after NFKC: U+064B-U+065F, U+0670, U+0640 (tatweel), U+200C-U+200F
+# (zero-width and direction marks) and '*'.
+strip_marks_datasets = {('ar', 'Boukadi2016.csv'), ('ar', 'Khwaileh2018.csv')}
+arabic_marks_pattern = '[\u064b-\u065f\u0670\u0640\u200c-\u200f*]'
+
+def strip_arabic_marks(words):
+    """NFKC-normalizes a pandas Index of words and removes Arabic marks."""
+    return words.str.normalize('NFKC').str.replace(arabic_marks_pattern, '', regex=True).str.strip()
+
+def strip_vocab_marks(wordsXdims):
+    """
+    Applies strip_arabic_marks() to a model vocabulary. Words that become
+    identical are averaged into one vector, as load_model() does for words
+    that differ only by case.
+    """
+    stripped = wordsXdims.set_axis(strip_arabic_marks(wordsXdims.index))
+    stripped = stripped[stripped.index != '']
+    shared = stripped.index.duplicated(keep=False)
+    return pd.concat([stripped[~shared], stripped[shared].groupby(level=0).mean()])
+
+# (lang, dataset) pairs where one word legitimately appears on several rows, so
+# the rows are averaged instead of keeping only the first.
+average_repeated_words = {('no', 'Lind2015.csv')}
 
 def load_extended_norms(lang):
     """
@@ -472,7 +490,15 @@ def load_extended_norms(lang):
                 # every repeat, giving that one word many times the weight of
                 # a single-occurrence word in cross-validation. Keep only the
                 # first occurrence per word.
-                variant.drop_duplicates(subset=[wordcol], inplace=True)
+                average = (lang, langfile) in average_repeated_words
+                # Some files pad words with spaces ('agenda '), which would never
+                # match; trim before deduplicating so padded and unpadded
+                # spellings count as the same word.
+                variant[wordcol] = variant[wordcol].map(
+                    lambda w: (w.strip() or None) if isinstance(w, str) else w)
+                variant.dropna(subset=[wordcol], inplace=True)  # rows with no word
+                if not average:
+                    variant.drop_duplicates(subset=[wordcol], inplace=True)
                 variant.set_index(wordcol, inplace=True)
                 # NFKC-normalize before casefolding: some source files (e.g.
                 # Rami2022.csv's Arabic) encode words with compatibility
@@ -485,6 +511,12 @@ def load_extended_norms(lang):
                 # words, so the join in predict() doesn't silently drop
                 # case-mismatched rows.
                 variant.index = variant.index.str.normalize('NFKC').str.casefold()
+                if (lang, langfile) in strip_marks_datasets:
+                    variant.index = strip_arabic_marks(variant.index)
+                    # spellings that differed only by marks are now one word
+                    variant = variant[~variant.index.duplicated()]
+                if average:
+                    variant = variant.apply(pd.to_numeric, errors='coerce').groupby(level=0).mean()
                 variant_name = f'{langfile}:{label}' if label else langfile
                 loaded.append((variant_name, variant))
 
@@ -730,6 +762,7 @@ def evaluate_language(lang, version='2018', alpha=1.0, overwrite=False):
                 if words is None:
                     continue
                 print(f'Evaluating model {base_file_name}')
+                stripped_vocab = None  # built only if a dataset needs it
 
                 for normalized in (False, True):
                     vectors = normalize_vectors(raw_vectors) if normalized else raw_vectors
@@ -750,7 +783,19 @@ def evaluate_language(lang, version='2018', alpha=1.0, overwrite=False):
                     todo_norms = missing_datasets(done_norms, norms_names, base_file_name, normalized)
                     if todo_norms:
                         subset = [(n, df) for n, df in extended_norms if n in todo_norms]
-                        scores = evaluate_norms(wordsXdims, subset, alpha)
+                        marked = [(n, df) for n, df in subset if (lang, n.split(':')[0]) in strip_marks_datasets]
+                        plain = [(n, df) for n, df in subset if (lang, n.split(':')[0]) not in strip_marks_datasets]
+                        results = [evaluate_norms(wordsXdims, plain, alpha)]
+                        if marked:
+                            if stripped_vocab is None:
+                                stripped_vocab = strip_vocab_marks(pd.DataFrame(raw_vectors, index=words))
+                            marked_vectors = stripped_vocab
+                            if normalized:
+                                marked_vectors = pd.DataFrame(normalize_vectors(stripped_vocab.to_numpy()),
+                                                              index=stripped_vocab.index)
+                            results.append(evaluate_norms(marked_vectors, marked, alpha))
+                        results = [r for r in results if r is not None]
+                        scores = pd.concat(results) if results else None
                         if scores is not None:
                             scores['source'] = base_file_name
                             scores['normalized'] = normalized

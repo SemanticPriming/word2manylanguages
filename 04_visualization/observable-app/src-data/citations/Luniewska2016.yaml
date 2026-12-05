@@ -27,7 +27,7 @@ variables:
   - word_finnish
   - word_german
   - word_greek
-  - word_hebrew
+  - word_hebrew_romanized
   - word_hungarian
   - word_icelandic
   - word_irish
@@ -62,7 +62,7 @@ variables:
   - aoa_mean_greek
   - word_greek
   - aoa_mean_hebrew
-  - word_hebrew
+  - word_hebrew_romanized
   - aoa_mean_hungarian
   - word_hungarian
   - aoa_mean_icelandic

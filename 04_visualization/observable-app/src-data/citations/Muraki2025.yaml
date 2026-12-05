@@ -11,12 +11,13 @@ citation:
   doi: 10.3758/s13428-025-02675-6
   source: crossref
 dataset:
-  language_from_columns: ''
+  language_from_columns: english
   n_rows_csv: 2938
 variables:
-  word_columns: []
+  word_columns:
+  - word_english
   raw_columns:
-  - item
+  - word_english
   - arousal_mean
   - arousal_sd
   - arousal_n

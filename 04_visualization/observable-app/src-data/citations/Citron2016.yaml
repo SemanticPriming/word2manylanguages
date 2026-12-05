@@ -12,15 +12,14 @@ citation:
   doi: 10.3758/s13428-015-0581-4
   source: crossref
 dataset:
-  language_from_columns: idiom_german, idiom_english
-  n_rows_csv: 621
+  language_from_columns: idiom_german
+  n_rows_csv: 619
 variables:
   word_columns:
   - word_idiom_german
-  - word_idiom_english
   raw_columns:
   - word_idiom_german
-  - word_idiom_english
+  - translate_word_idiom_english
   - meaning_english
   - ambiguity_type
   - valence_mean

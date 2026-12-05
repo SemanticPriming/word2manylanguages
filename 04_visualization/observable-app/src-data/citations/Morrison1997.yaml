@@ -11,12 +11,13 @@ citation:
   doi: 10.1080/027249897392017
   source: crossref
 dataset:
-  language_from_columns: ''
+  language_from_columns: english
   n_rows_csv: 297
 variables:
-  word_columns: []
+  word_columns:
+  - word_english
   raw_columns:
-  - name
+  - word_english
   - aoa_objective_lr_months
   - aoa_objective_75_months
   - aoa_rated_scale

@@ -131,12 +131,16 @@ gh release download data-v1.3 --repo SemanticPriming/semanticprimeR --dir eval_i
 awk -F, -v lang=german '$2==lang || index($2,"|"lang) || index($2,lang"|") {print $1}' \
   eval_inputs/datasets_norms.csv | sort -u
 gh release download data-v1.3 --repo SemanticPriming/semanticprimeR --dir eval_inputs/norms/ \
-  --pattern 'Riegel2015.csv' --pattern 'Russell1970.csv' --pattern 'Schauenburg2015.csv'
+  --pattern 'Riegel2015.csv' --pattern 'Schauenburg2015.csv'
 ```
 
 `--skip-existing` avoids re-downloading files you already have.
 
-**Known problem: `Dimitripoulou2009.csv`.** The Greek words (`word_greek`) are garbled in this release (e.g. `αθνξληεόλ` instead of `ακορντεόν`), so they won't match the model vocabulary. Don't evaluate Greek with the downloaded copy, and don't let a download overwrite a corrected one: check the first row after downloading.
+**Then replace `Dimitripoulou2009.csv`.** The Greek words are garbled in `data-v1.3`; the fixed file is in `data-v1.5`:
+
+```bash
+gh release download data-v1.5 --repo SemanticPriming/semanticprimeR --dir eval_inputs/norms/ --pattern 'Dimitripoulou2009.csv' --clobber
+```
 
 ## 5. Replication norms (`eval_inputs/replication/`)
 

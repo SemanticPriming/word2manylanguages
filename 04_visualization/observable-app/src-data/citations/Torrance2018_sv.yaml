@@ -1,4 +1,4 @@
-bibtex: Torrance2018_sr
+bibtex: Torrance2018_sv
 parent_bibtex: Torrance2018
 citation:
   author: Mark Torrance, Guido Nottbusch, Rui A. Alves, Barbara Arfé, Lucile Chanquoy,
@@ -11,14 +11,14 @@ citation:
   doi: 10.3758/s13428-017-0902-x
   source: crossref
 dataset:
-  language_from_columns: serbian
+  language_from_columns: swedish
   n_rows_csv: 260
 variables:
   word_columns:
-  - word_serbian
+  - word_swedish
   raw_columns:
   - image_number
-  - word_serbian
+  - word_swedish
   - mc_response_percent_correct
   - mc_name_percent_correct
   - name_agreement_h

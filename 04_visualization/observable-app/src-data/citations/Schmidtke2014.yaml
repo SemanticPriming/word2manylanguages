@@ -11,15 +11,14 @@ citation:
   doi: 10.3758/s13428-013-0426-y
   source: crossref
 dataset:
-  language_from_columns: german, english
-  n_rows_csv: 1034
+  language_from_columns: german
+  n_rows_csv: 1003
 variables:
   word_columns:
   - word_german
-  - word_english
   raw_columns:
   - word_german
-  - word_english
+  - translate_word_english
   - id_number
   - valence_mean
   - valence_sd
