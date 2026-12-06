@@ -162,7 +162,9 @@ def predict(vectors, targets, alpha=1.0, label_col='norm', fallback_index=None):
             'r-squared': median_score,
             'r': rs
         })
-    return pd.DataFrame(scores)
+    # keep the columns even when every column was skipped, so append_scores
+    # doesn't fail on an empty frame
+    return pd.DataFrame(scores, columns=[label_col, 'adjusted r', 'adjusted r-squared', 'r-squared', 'r'])
 
 def predict_norms(vectors, norms, alpha=1.0):
     return predict(vectors, norms, alpha, label_col='norm')
