@@ -243,6 +243,8 @@ EXCLUDE_DATASETS = {
     # the published supplement (MOESM1), which contradicts the authors' own
     # second supplement (Khanna2011_2).
     'Khanna2011_1.csv',
+    # Compound nouns/idioms; not appropriate for single-word vectors.
+    'Bonin2021.csv',
 }
 # (dataset, language) pairs left out although the file stays in the catalog for
 # its other languages.

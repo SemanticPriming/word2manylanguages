@@ -123,9 +123,6 @@ Bonin2015a.csv,french,english,sensory,sensory_mean,,sensory_mean
 Bonin2018.csv,french,english,concreteness,concrete_mean,,concrete_mean
 Bonin2018.csv,french,english,valence,valence_mean,,valence_mean
 Bonin2018.csv,french,english,arousal,arousal_mean,,arousal_mean
-Bonin2021.csv,french,english,aoa,aoa_mean,,aoa_mean
-Bonin2021.csv,french,english,familiarity,familiar_mean,,familiar_mean
-Bonin2021.csv,french,english,imageability,imagine_mean,,imagine_mean
 Borelli2018.csv,italian,,familiarity,familiar_mean,all,familiar_mean_all
 Borelli2018.csv,italian,,aoa,aoa_mean,all,aoa_mean_all
 Borelli2018.csv,italian,,imageability,imagine_mean,all,imagine_mean_all
