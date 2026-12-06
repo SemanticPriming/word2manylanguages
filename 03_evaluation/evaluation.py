@@ -79,6 +79,10 @@ def normalize_vectors(vectors):
     """L2-normalizes each word's vector to unit length."""
     return vectors / np.linalg.norm(vectors, axis=1).reshape(-1, 1)
 
+# Columns with fewer rated words than this are not evaluated (too few for
+# 5-fold cross-validation to mean anything).
+MIN_RATED_WORDS = 100
+
 # Shared ridge regression prediction
 def predict(vectors, targets, alpha=1.0, label_col='norm', fallback_index=None):
     """
@@ -128,21 +132,22 @@ def predict(vectors, targets, alpha=1.0, label_col='norm', fallback_index=None):
         # coerce to numeric here so those become NaN and get dropped below
         df_subset[col] = pd.to_numeric(df[col], errors='coerce')
         df_subset = df_subset.dropna()  # drop NaNs for this specific y
+        # Words the file itself has a value for. Cells the file leaves empty
+        # (often a column filled from a different study) say nothing about
+        # the vectors, so they are NOT counted against the model: the
+        # penalty below is matched/rated, not matched/all rows.
+        rated = int(pd.to_numeric(targets[col], errors='coerce').notna().sum())
+        if rated < MIN_RATED_WORDS:
+            print(f'skipping {col}: the file has only {rated} rated words, need at least {MIN_RATED_WORDS}')
+            continue
         if len(df_subset) < n_splits:
             # RepeatedKFold needs at least n_splits samples; some norm/replication
             # columns have very few non-missing values once joined to a language's
             # vocabulary, so skip rather than let cross_val_score raise
             print(f'skipping {col}: only {len(df_subset)} words have both a vector and a value, need at least {n_splits}')
             continue
-        # NOT the single penalty computed above from the vector-join alone --
-        # columns vary widely in how many rows their own dropna() just
-        # dropped (a norm/replication file's columns can have very different
-        # missingness), so the penalty must be recomputed per column against
-        # how many of this specific column's values actually survived,
-        # otherwise a column fit on a handful of rows gets penalized as if
-        # nearly all of `targets` were present, overstating its reliability.
-        col_missing = total - len(df_subset)
-        penalty = (total - col_missing) / total
+        # Penalty = share of this column's rated words that have a vector.
+        penalty = len(df_subset) / rated
         x = df_subset[vectors.columns.values]
         y = df_subset[col]
         cv_scores = sklearn.model_selection.cross_val_score(model, x, y, cv=cv)
