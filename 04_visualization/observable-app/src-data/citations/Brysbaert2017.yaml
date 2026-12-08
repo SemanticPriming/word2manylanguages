@@ -11,7 +11,7 @@ citation:
   source: crossref
 dataset:
   language_from_columns: english
-  n_rows_csv: 43998
+  n_rows_csv: 43991
 variables:
   word_columns:
   - word_english

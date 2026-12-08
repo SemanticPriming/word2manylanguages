@@ -82,6 +82,9 @@ def normalize_vectors(vectors):
 # Columns with fewer rated words than this are not evaluated (too few for
 # 5-fold cross-validation to mean anything).
 MIN_RATED_WORDS = 100
+# Likewise for words that have both a rating and a vector; columns below this
+# are reported in eval_results/supplement instead.
+MIN_MATCHED_WORDS = 100
 
 # Shared ridge regression prediction
 def predict(vectors, targets, alpha=1.0, label_col='norm', fallback_index=None):
@@ -145,6 +148,9 @@ def predict(vectors, targets, alpha=1.0, label_col='norm', fallback_index=None):
             # columns have very few non-missing values once joined to a language's
             # vocabulary, so skip rather than let cross_val_score raise
             print(f'skipping {col}: only {len(df_subset)} words have both a vector and a value, need at least {n_splits}')
+            continue
+        if len(df_subset) < MIN_MATCHED_WORDS:
+            print(f'skipping {col}: only {len(df_subset)} words have both a vector and a value, need at least {MIN_MATCHED_WORDS}')
             continue
         # Penalty = share of this column's rated words that have a vector.
         penalty = len(df_subset) / rated
@@ -417,7 +423,11 @@ def strip_vocab_marks(wordsXdims):
 
 # (lang, dataset) pairs where one word legitimately appears on several rows, so
 # the rows are averaged instead of keeping only the first.
-average_repeated_words = {('no', 'Lind2015.csv')}
+average_repeated_words = {('no', 'Lind2015.csv'), ('pt', 'Soares2012.csv')}
+# Datasets whose words carry a trailing stimulus-variant number (rosnar1,
+# rosnar2). The digits are removed; the variants then count as one word and
+# are averaged via average_repeated_words.
+strip_trailing_digits = {('pt', 'Soares2012.csv')}
 
 def load_extended_norms(lang):
     """
@@ -522,6 +532,8 @@ def load_extended_norms(lang):
                     variant.index = strip_arabic_marks(variant.index)
                     # spellings that differed only by marks are now one word
                     variant = variant[~variant.index.duplicated()]
+                if (lang, langfile) in strip_trailing_digits:
+                    variant.index = variant.index.str.replace(r'\d+$', '', regex=True)
                 if average:
                     variant = variant.apply(pd.to_numeric, errors='coerce').groupby(level=0).mean()
                 variant_name = f'{langfile}:{label}' if label else langfile

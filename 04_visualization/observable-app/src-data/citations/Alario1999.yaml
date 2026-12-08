@@ -12,15 +12,15 @@ citation:
   doi: 10.3758/bf03200732
   source: crossref
 dataset:
-  language_from_columns: spanish
+  language_from_columns: french
   n_rows_csv: 400
 variables:
   word_columns:
-  - word_spanish
-  - word_spanish_modal
+  - word_french
+  - word_french_modal
   raw_columns:
-  - word_spanish
-  - word_spanish_modal
+  - word_french
+  - word_french_modal
   - translate_word_english
   - name_agreement_h
   - name_agreement_p

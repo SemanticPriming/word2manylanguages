@@ -19,6 +19,9 @@ variables:
   raw_columns:
   - base_word
   - word_english
+  - relatedness
+  - item_type
+  - pair_id
   - aoa_mean
   - imagine_mean
   - frequency

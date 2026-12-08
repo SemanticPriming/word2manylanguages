@@ -10,19 +10,20 @@ citation:
   doi: 10.3758/brm.42.1.109
   source: crossref
 dataset:
-  language_from_columns: french
-  n_rows_csv: 3600
+  language_from_columns: spanish
+  n_rows_csv: 330
 variables:
   word_columns:
-  - word_french
+  - word_spanish
   raw_columns:
-  - word_french
+  - word_spanish
+  - compound_type
   - frequency_mean
   - frequency_sd
-  - frequency_stresiduals
-  - imagine_mean
-  - imagine_sd
-  - imagine_stresiduals
+  - length
+  - frequency_lexesp
+  - familiar_lexesp
   flags:
+    familiar: yes
     freq: yes
-    imagine: yes
+    letters: yes

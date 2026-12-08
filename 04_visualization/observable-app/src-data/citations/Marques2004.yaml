@@ -10,13 +10,13 @@ citation:
   doi: 10.14417/lp.774
   source: crossref
 dataset:
-  language_from_columns: spanish
+  language_from_columns: portuguese
   n_rows_csv: 459
 variables:
   word_columns:
-  - word_spanish
+  - word_portuguese
   raw_columns:
-  - word_spanish
+  - word_portuguese
   - familiar_mean_reference
   - familiar_mean_meaning
   flags:

@@ -12,7 +12,7 @@ citation:
   source: crossref
 dataset:
   language_from_columns: spanish
-  n_rows_csv: 844
+  n_rows_csv: 1028
 variables:
   word_columns:
   - word_spanish
@@ -20,6 +20,9 @@ variables:
   - base_word
   - word_spanish
   - translate_word_english
+  - relatedness
+  - item_type
+  - pair_id
   - aoa_mean
   - imagine_mean
   - frequency

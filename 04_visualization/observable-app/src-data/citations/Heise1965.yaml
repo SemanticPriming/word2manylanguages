@@ -24,6 +24,5 @@ variables:
   - polarization_distance
   - n_affiliation
   - n_achievement
-  - V9
   flags:
     context: yes

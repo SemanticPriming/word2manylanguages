@@ -12,14 +12,14 @@ citation:
   doi: 10.3758/s13428-011-0131-7
   source: crossref
 dataset:
-  language_from_columns: spanish
+  language_from_columns: portuguese
   n_rows_csv: 167
 variables:
   word_columns:
-  - word_spanish
+  - word_portuguese
   raw_columns:
   - translate_word_english
-  - word_spanish
+  - word_portuguese
   - valence_mean
   - valence_sd
   - valence_mean_women

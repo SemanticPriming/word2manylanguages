@@ -1,17 +1,17 @@
 bibtex: DeDeyne2008
 parent_bibtex: ~
 citation:
-  author: Simon De Deyne, Gert Storms
+  author: Simon De Deyne, Steven Verheyen, Eef Ameel, Wolf Vanpaemel, Matthew J. Dry, Wouter Voorspoels, Gert Storms
   year: 2008
-  title: 'Word associations: Norms for 1,424 Dutch words in a continuous task'
+  title: Exemplar by feature applicability matrices and other Dutch normative data for semantic concepts
   journal: Behavior Research Methods
   volume: '40'
-  pages: 198-205
-  doi: 10.3758/brm.40.1.198
+  pages: 1030-1048
+  doi: 10.3758/brm.40.4.1030
   source: crossref
 dataset:
   language_from_columns: dutch
-  n_rows_csv: 668
+  n_rows_csv: 423
 variables:
   word_columns:
   - word_dutch
