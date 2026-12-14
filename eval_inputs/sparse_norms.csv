@@ -640,7 +640,7 @@ Song2021.csv,sensory_experience_mean,chinese,3783,3783,1.0,False
 Speed2017.csv,arousal_mean,dutch,485,485,1.0,False
 Speed2017.csv,dominance_mean,dutch,485,485,1.0,False
 Speed2017.csv,valence_mean,dutch,485,485,1.0,False
-Soares2012.csv,valence_mean_women,spanish,167,167,1.0,False
+Soares2012.csv,valence_mean_women,portuguese,1034,1034,1.0,False
 Speed2024.csv,anger_mean,dutch,23986,23986,1.0,False
 Speed2024.csv,arousal_mean,dutch,23986,23986,1.0,False
 Speed2024.csv,concrete_mean,dutch,23986,23986,1.0,False
@@ -658,8 +658,8 @@ Stadthagen-Gonzalez2006.csv,imagine_mean,english,1526,1526,1.0,False
 Stadthagen-Gonzalez2017.csv,arousal_mean,spanish,14031,14031,1.0,False
 Speed2024.csv,aoa_mean,dutch,23986,23986,1.0,False
 Scott2019.csv,imagine_mean,english,5553,5553,1.0,False
-Soares2012.csv,valence_mean_men,spanish,167,167,1.0,False
-Soares2012.csv,dominance_mean_women,spanish,167,167,1.0,False
+Soares2012.csv,valence_mean_men,portuguese,1034,1034,1.0,False
+Soares2012.csv,dominance_mean_women,portuguese,1034,1034,1.0,False
 SelviBalo2020.csv,aoa_mean,turkish,586,586,1.0,False
 SelviBalo2020.csv,familiar_mean,turkish,586,586,1.0,False
 SelviBalo2020.csv,imagine_mean,turkish,586,586,1.0,False
@@ -674,7 +674,7 @@ Sianipar2016.csv,arousal_mean_female,indonesian,1490,1490,1.0,False
 Sianipar2016.csv,arousal_mean_male,indonesian,1490,1490,1.0,False
 Sianipar2016.csv,concrete_mean_all,indonesian,1490,1490,1.0,False
 Sianipar2016.csv,concrete_mean_female,indonesian,1490,1490,1.0,False
-Soares2012.csv,valence_mean,spanish,167,167,1.0,False
+Soares2012.csv,valence_mean,portuguese,1034,1034,1.0,False
 Sianipar2016.csv,concrete_mean_male,indonesian,1490,1490,1.0,False
 Sianipar2016.csv,dominance_mean_female,indonesian,1490,1490,1.0,False
 Sianipar2016.csv,dominance_mean_male,indonesian,1490,1490,1.0,False
@@ -685,11 +685,11 @@ Silverstein1968.csv,valence_mean_men,english,101,101,1.0,False
 Silverstein1968.csv,valence_mean_women,english,101,101,1.0,False
 Snodgrass1980.csv,familiar_mean,english,260,260,1.0,False
 Snodgrass1996.csv,aoa_mean,english,250,250,1.0,False
-Soares2012.csv,arousal_mean,spanish,167,167,1.0,False
-Soares2012.csv,arousal_mean_men,spanish,167,167,1.0,False
-Soares2012.csv,arousal_mean_women,spanish,167,167,1.0,False
-Soares2012.csv,dominance_mean,spanish,167,167,1.0,False
-Soares2012.csv,dominance_mean_men,spanish,167,167,1.0,False
+Soares2012.csv,arousal_mean,portuguese,1034,1034,1.0,False
+Soares2012.csv,arousal_mean_men,portuguese,1034,1034,1.0,False
+Soares2012.csv,arousal_mean_women,portuguese,1034,1034,1.0,False
+Soares2012.csv,dominance_mean,portuguese,1034,1034,1.0,False
+Soares2012.csv,dominance_mean_men,portuguese,1034,1034,1.0,False
 Sianipar2016.csv,dominance_mean_all,indonesian,1490,1490,1.0,False
 Mahjoubnavaz2024.csv,valence_mean_persian,persian,718,718,1.0,False
 Li2021.csv,familiar_mean,chinese_traditional,72,72,1.0,False
