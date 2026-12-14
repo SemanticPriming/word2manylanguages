@@ -13,7 +13,7 @@ citation:
   source: crossref
 dataset:
   language_from_columns: portuguese
-  n_rows_csv: 167
+  n_rows_csv: 1034
 variables:
   word_columns:
   - word_portuguese
